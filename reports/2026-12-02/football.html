@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>⚽ 足球日报 · 2026-12-02 · 16 条资讯</title>
+<style>
+:root { --bg:#f7f8fa; --card-bg:#fff; --text:#111827; --muted:#6b7280; --accent:#16a34a; --border:#e5e7eb; --radius:10px; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif; padding-bottom:60px; }
+.container { max-width:960px; margin:0 auto; padding:0 16px; }
+.cover { text-align:center; padding:56px 20px 40px; background:linear-gradient(135deg,#0c4a2e,#14532d,#16a34a); border-radius:0 0 20px 20px; margin:0 -16px 24px; }
+.cover h1 { font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:1px; }
+.cover .sub { margin-top:10px; color:#86efac; font-size:0.95rem; }
+.cover .badge { display:inline-block; margin-top:16px; padding:6px 18px; border-radius:999px; background:#ffffff1a; border:1px solid #ffffff33; color:#d1fae5; font-size:0.8rem; }
+.toc { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px 20px; margin-bottom:24px; }
+.toc-title { font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:10px; }
+.toc-list { list-style:none; display:flex; flex-wrap:wrap; gap:8px; }
+.toc-list a { display:inline-block; padding:6px 14px; border-radius:999px; background:var(--bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:0.82rem; transition:all .2s; }
+.toc-list a:hover { border-color:var(--accent); color:var(--accent); }
+.section { margin-bottom:28px; }
+.section-header { display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:var(--radius); margin-bottom:12px; }
+.section-header .icon { font-size:1.2rem; }
+.section-header h2 { font-size:1.05rem; font-weight:700; flex:1; }
+.section-header .count { font-size:0.75rem; color:var(--muted); background:var(--bg); padding:3px 10px; border-radius:999px; }
+.empty-section { color:var(--muted); font-size:0.85rem; padding:12px 16px; }
+.metric-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.metric-group-label { grid-column:1/-1; font-size:0.78rem; font-weight:700; color:var(--accent); padding:8px 2px 2px; }
+.metric-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:12px 12px 10px; }
+.metric-label { font-size:0.72rem; color:var(--muted); font-weight:700; letter-spacing:0.5px; }
+.metric-value { font-size:1.15rem; font-weight:800; color:var(--text); margin-top:4px; font-variant-numeric:tabular-nums; }
+.metric-change { font-size:0.72rem; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; }
+.metric-change.pos { color:#15803d; }
+.metric-change.neg { color:#b91c1c; }
+.metric-change.flat { color:var(--muted); }
+.metric-explain { font-size:0.68rem; color:var(--muted); margin-top:6px; line-height:1.5; }
+.card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:10px; overflow:hidden; transition:box-shadow .2s; }
+.card:hover { box-shadow:0 4px 14px rgba(0,0,0,.08); }
+.card-top { display:flex; align-items:flex-start; gap:12px; padding:14px 16px; cursor:pointer; }
+.card-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; background:var(--bg); color:var(--accent); margin-top:2px; }
+.card-main { flex:1; min-width:0; }
+.card-main h3 { font-size:0.95rem; font-weight:600; line-height:1.45; }
+.card-meta { font-size:0.75rem; color:var(--muted); margin-top:5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.card-brief { font-size:0.85rem; color:var(--muted); margin-top:6px; line-height:1.6; }
+.card-arrow { flex-shrink:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--muted); transition:transform .3s; margin-top:4px; }
+.card.open .card-arrow { transform:rotate(180deg); color:var(--accent); }
+.card-detail { display:none; border-top:1px solid var(--border); padding:14px 16px; }
+.card.open .card-detail { display:block; }
+.card-detail h4 { font-size:0.85rem; color:var(--accent); margin-bottom:8px; }
+.card-detail p { font-size:0.88rem; line-height:1.75; color:#374151; margin-bottom:10px; }
+.card-detail .source-link { display:inline-block; font-size:0.8rem; color:var(--accent); text-decoration:none; padding:4px 12px; border-radius:6px; background:#eff6ff; border:1px solid #bfdbfe; }
+.card-detail .source-link:hover { background:#dbeafe; }
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.7rem; font-weight:700; }
+.tag-verified { background:#16a34a33; color:#15803d; margin-left:6px; }
+.tag-unconfirmed { background:#d9770633; color:#92400e; margin-left:6px; }
+.tag-analysis { background:#7c3aed33; color:#6d28d9; margin-left:6px; }
+.tg-match { background:#f0fdf4; color:#15803d; }
+.tg-transfer { background:#fef2f2; color:#b91c1c; }
+.tg-league { background:#eff6ff; color:#1d4ed8; }
+.tg-player { background:#f5f3ff; color:#6d28d9; }
+.tg-analysis { background:#ecfeff; color:#0e7490; }
+.footer { text-align:center; padding:28px 0 12px; font-size:0.78rem; color:var(--muted); border-top:1px solid var(--border); margin-top:32px; line-height:1.8; }
+@media (max-width:640px) { .cover h1 { font-size:1.7rem; } .card-top { padding:12px; gap:10px; } }
+</style>
+</head><body><a href="/reports/" style="display:block;padding:12px 20px;color:#6b7280;text-decoration:none;font-size:13px">← Back to Reports</a><div class="container"><div class="cover"><h1>⚽ 足球行业日报 · 2026-12-02</h1><div class="sub">赛事战报 · 国家队与伤情 · 教练动态 · 转会观察</div><div class="badge">2026-12-02 · 16 条资讯 · 5 个板块 · 北京时间</div></div><nav class="toc"><div class="toc-title">目录导航</div><ul class="toc-list">
+<li><a href="#s-match">比赛战报 1</a></li>
+<li><a href="#s-transfer">转会动态 0</a></li>
+<li><a href="#s-league">联赛与赛事 10</a></li>
+<li><a href="#s-player">球员与教练 4</a></li>
+<li><a href="#s-analysis">深度分析 1</a></li>
+</ul></nav>
+<div class="section" id="s-match"><div class="section-header" style="background:#ecfdf5;border-left:4px solid #16a34a"><span class="icon">⚽</span><h2>比赛战报</h2><span class="count">1 条</span></div>
+<div class="card open">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">1</div><div class="card-main"><h3>英超：考文垂2比0击败伊普斯维奇<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日04:00（英国当地12月1日20:00；原始事件发生于12月1日）</span><span class="tag tg-match">比赛战报</span></div><div class="card-brief">英超：考文垂2比0击败伊普斯维奇。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>英超第13轮在英国当地12月1日晚进行，考文垂主场2比0战胜伊普斯维奇。Sky Sports赛果页确认最终比分；该场是本轮周中赛程的揭幕战。比赛日期换算为北京时间已是12月2日凌晨，因此归入本日报窗口。赛果页没有在该条摘要中列出完整比赛过程，本卡只记录对阵、赛事和结果，不延伸为战术判断，也不补充未由来源支持的射门、控球或进球时间。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+</div>
+<div class="section" id="s-transfer"><div class="section-header" style="background:#ecfdf5;border-left:4px solid #16a34a"><span class="icon">🔁</span><h2>转会动态</h2><span class="count">0 条</span></div>
+
+</div>
+<div class="section" id="s-league"><div class="section-header" style="background:#ecfdf5;border-left:4px solid #16a34a"><span class="icon">🏆</span><h2>联赛与赛事</h2><span class="count">10 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">2</div><div class="card-main"><h3>意大利杯：国际米兰1比0淘汰热那亚<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日（意大利当地12月1日；原始事件发生于12月1日）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">意大利杯：国际米兰1比0淘汰热那亚。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>意大利杯十六强赛于意大利当地12月1日进行，Sky Sports赛果页记录国际米兰以1比0击败热那亚并晋级。现有赛果页摘要能确认赛事阶段、双方和结果，但没有在摘要中提供进球者或关键过程，本条因此不补写得分细节。淘汰赛的一球差意味着国际米兰继续留在杯赛竞争中，热那亚则止步本轮；这只是赛制结果的直接说明，不代表对两队联赛表现作出推断。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">3</div><div class="card-main"><h3>德国杯：基尔荷尔斯泰因5比2战胜科隆<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日（德国当地12月1日；原始事件发生于12月1日）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">德国杯：基尔荷尔斯泰因5比2战胜科隆。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>德国杯十六强赛赛果显示，基尔荷尔斯泰因以5比2击败科隆。该结果来自Sky Sports在12月1日赛事页面列出的全场比分。来源摘要没有提供进球顺序、球员和比赛统计，因此这些信息不在本条中推断。可以确认的是两队在淘汰赛中打出七球，基尔晋级、科隆出局；赛事结果与联赛排名是不同维度，不能仅凭这一场比分推导球队在德甲或德乙的走势。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">4</div><div class="card-main"><h3>德国杯：斯图加特2比1淘汰德累斯顿迪纳摩<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日（德国当地12月1日；原始事件发生于12月1日）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">德国杯：斯图加特2比1淘汰德累斯顿迪纳摩。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>德国杯十六强赛另一场比赛中，斯图加特以2比1战胜德累斯顿迪纳摩。Sky Sports赛果页确认比分与赛事轮次，说明斯图加特以一球优势进入下一阶段。现有页面摘要未列出进球者、进球时间或红黄牌，本条不补充这些细节。淘汰赛的直接意义是胜者晋级、负者出局；至于这场比赛是否反映两队长期实力差距，单凭赛果无法得出结论。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">5</div><div class="card-main"><h3>德国杯：拜仁慕尼黑6比1大胜柏林赫塔<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日（德国当地12月1日；原始事件发生于12月1日）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">德国杯：拜仁慕尼黑6比1大胜柏林赫塔。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>德国杯十六强赛中，拜仁慕尼黑以6比1击败柏林赫塔。Sky Sports的当日赛果页提供双方与最终比分，足以确认拜仁晋级。当前来源摘要没有列出进球者和具体比赛节点，因此不把大比分扩写成关于阵型、控球或个人表现的结论。对杯赛而言，本场首先意味着拜仁继续争夺冠军，而柏林赫塔结束本届赛事征程；若需了解比赛过程，应以完整官方战报为准。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">6</div><div class="card-main"><h3>德国杯：达姆施塔特2比1客胜门兴格拉德巴赫<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日（德国当地12月1日；原始事件发生于12月1日）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">德国杯：达姆施塔特2比1客胜门兴格拉德巴赫。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>德国杯十六强赛出现另一场客队胜利：达姆施塔特以2比1击败门兴格拉德巴赫。赛果由Sky Sports赛事清单确认，说明达姆施塔特晋级而门兴遭淘汰。页面摘要没有提供进球过程、球员数据或门兴是否轮换等信息，因此本条仅陈述比分和杯赛结果。杯赛单场淘汰制使得一场比赛即可决定去留，但不能据此断言两队在长期联赛中的实力次序已经改变。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">7</div><div class="card-main"><h3>国王杯：巴列卡诺与CE欧洲体育4比4，后者点球胜出<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日（西班牙当地12月1日；原始事件发生于12月1日）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">国王杯：巴列卡诺与CE欧洲体育4比4，后者点球胜出。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>西班牙国王杯第二轮，巴列卡诺与CE欧洲体育在常规赛果栏中战成4比4，随后CE欧洲体育以点球3比4胜出。Sky Sports页面明确列出比分及点球结果。此处的“3比4”是点球决胜比分，不应与常规时间的4比4混为一谈。杯赛冷门的事实是低级别球队CE欧洲体育淘汰巴列卡诺；页面未说明点球顺序和门将扑救细节，因此不额外扩写。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">8</div><div class="card-main"><h3>国王杯：皇家贝蒂斯3比1击败埃斯特雷马杜拉<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports赛果</span><span class="t">北京时间12月2日（西班牙当地12月1日；原始事件发生于12月1日）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">国王杯：皇家贝蒂斯3比1击败埃斯特雷马杜拉。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>国王杯第二轮赛果中，皇家贝蒂斯以3比1战胜埃斯特雷马杜拉并进入下一轮。Sky Sports列明了两队和全场比分，但摘要未给出进球球员、比赛阶段或技术统计。赛事层面的信息是贝蒂斯完成晋级，埃斯特雷马杜拉出局。与同日巴列卡诺被低级别球队淘汰的结果相比，这场比赛呈现不同结局；此处只作赛果并列，不将两场结果解释为球队实力趋势。</p><a class="source-link" href="https://www.skysports.com/football-scores-fixtures/2026-12-01" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">9</div><div class="card-main"><h3>西甲补赛：皇家社会与皇马在12月2日交锋<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Cadena SER赛前报道</span><span class="t">北京时间12月3日02:00（西班牙当地12月2日19:00；赛程）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">西甲补赛：皇家社会与皇马在12月2日交锋。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>Cadena SER赛前报道确认，皇家社会与皇家马德里的西甲第23轮比赛提前至西班牙当地12月2日举行，开球时间为19:00（北京时间12月3日03:00）。报道指出，两队周末分别输给塞维利亚和阿拉维斯，带着争取积分的压力进入这场补赛。该场提前安排与西班牙超级杯赛程有关。报道中的预计阵容属于赛前预测，并非最终首发，本条仅采用其确认的赛程和背景，不把预测阵容写成事实。</p><a class="source-link" href="https://cadenaser.com/nacional/2026/12/01/laliga-fantasy-alineaciones-probables-de-los-partidos-adelantados-de-la-jornada-23-de-laliga-ea-sports-cadena-ser/" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">10</div><div class="card-main"><h3>西甲焦点战：巴萨对阵马德里竞技列入提前进行的第23轮<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Cadena SER赛前报道</span><span class="t">北京时间12月3日04:30（西班牙当地12月2日21:30；赛程）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">西甲焦点战：巴萨对阵马德里竞技列入提前进行的第23轮。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>巴塞罗那与马德里竞技将在西班牙当地12月2日21:30进行西甲第23轮提前赛，换算为北京时间是12月3日05:30。Cadena SER称两队在报道时分列积分榜第一和第二；巴萨若取胜，领先差距将扩大到八分。这里的八分是赛前报道描述的条件性计算，不是已发生的赛果。提前赛因两队参加二月西班牙超级杯而调整，结果将影响榜首直接对话的积分关系。</p><a class="source-link" href="https://cadenaser.com/nacional/2026/12/01/laliga-fantasy-alineaciones-probables-de-los-partidos-adelantados-de-la-jornada-23-de-laliga-ea-sports-cadena-ser/" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">11</div><div class="card-main"><h3>国王杯第二轮继续进行：12月2日多场淘汰赛排定<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">《国家报》赛程报道</span><span class="t">北京时间12月3日凌晨至12月4日（西班牙当地12月2日赛程）</span><span class="tag tg-match">联赛与赛事</span></div><div class="card-brief">国王杯第二轮继续进行：12月2日多场淘汰赛排定。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>《国家报》12月1日更新的赛程列出国王杯第二轮在西班牙当地12月2日继续进行，包括休达对加的斯、葡萄牙特对拉科鲁尼亚、圣安德鲁对埃瓦尔，以及塞斯陶河对比利亚雷亚尔、阿罗萨对塞尔塔等对阵。报道提醒，巴萨、皇马、马竞和皇家社会因参加超级杯而免于本轮出赛。杯赛由不同级别球队交锋，赛程本身不代表晋级结果；以上场次按当地日历日期标注，具体北京时间因开球时间不同而落在12月3日至4日。</p><a class="source-link" href="https://elpais.com/deportes/futbol/2026-12-01/copa-del-rey-horario-y-donde-ver-los-partidos-de-la-segunda-ronda-eliminatoria.html" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+</div>
+<div class="section" id="s-player"><div class="section-header" style="background:#ecfdf5;border-left:4px solid #16a34a"><span class="icon">👤</span><h2>球员与教练</h2><span class="count">4 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">12</div><div class="card-main"><h3>曼联确认足球总监杰森·威尔科克斯离任<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">曼联公告（经直播吧转述）</span><span class="t">北京时间12月1日23:31（英国当地12月1日15:31；原始事件发生于12月1日）</span><span class="tag tg-match">球员与教练</span></div><div class="card-brief">曼联确认足球总监杰森·威尔科克斯离任。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>曼联公告确认，杰森·威尔科克斯经双方协商一致离开足球总监岗位。直播吧报道回顾，他于2024年4月加入俱乐部担任技术总监，2025年6月接任足球总监。公告感谢其任职期间的工作，并祝愿其未来顺利，但没有披露离任原因、补偿安排或继任者。该人事变动发生在俱乐部体育管理架构中，相关报道标题将其与球队此前惨败联系起来，但官方公告没有确认两者存在因果关系。</p><a class="source-link" href="https://m.zhibo8.com/news/web/zuqiu/2026-12-01/6b0ee83f4d45enative.htm" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">13</div><div class="card-main"><h3>布莱顿确认队长刘易斯·邓克缺席伯恩茅斯之战<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">布莱顿俱乐部官方</span><span class="t">北京时间12月1日22:15（英国当地12月1日14:15；原始事件发生于12月1日）</span><span class="tag tg-match">球员与教练</span></div><div class="card-brief">布莱顿确认队长刘易斯·邓克缺席伯恩茅斯之战。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>布莱顿官方赛前信息称，队长刘易斯·邓克因伤无法参加12月2日客战伯恩茅斯的比赛。他此前也缺席了球队1比0负于纽卡斯尔一役。主帅赫尔泽勒表示，维弗尔与武斯科维奇有轻微脚踝伤势，仍希望两人能够赶上比赛；哈达姆伤愈后也进入竞争名单。邓克缺阵属于明确确认，其他几名球员的状态仍是赛前评估，不能视为已经确定复出。</p><a class="source-link" href="https://www.brightonandhovealbion.com/media-article/bournemouth-team-news-dunk-misses-out" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">14</div><div class="card-main"><h3>赫尔泽勒称马特·奥赖利脚踝伤情“并不严重”<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">布莱顿俱乐部官方</span><span class="t">北京时间12月1日22:15（英国当地12月1日14:15；原始事件发生于12月1日）</span><span class="tag tg-match">球员与教练</span></div><div class="card-brief">赫尔泽勒称马特·奥赖利脚踝伤情“并不严重”。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>布莱顿主帅赫尔泽勒在俱乐部赛前通报中表示，马特·奥赖利在对阵克拉约瓦大学的比赛中遭遇脚踝碰撞后，伤情“并不严重”，目前正在好转。通报没有给出明确复出日期，也没有确认他一定能参加对伯恩茅斯的比赛，因此状态仍需以赛前名单为准。与邓克已确认缺阵不同，奥赖利的消息是伤情评估而非长期缺席公告。该信息提供的是俱乐部一手口径，避免将外部伤停名单中的预测直接当成诊断结论。</p><a class="source-link" href="https://www.brightonandhovealbion.com/media-article/bournemouth-team-news-dunk-misses-out" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">15</div><div class="card-main"><h3>利物浦迎战桑德兰前有五名球员因伤缺席<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">懂球帝编译自GOAL</span><span class="t">北京时间12月1日18:34（事件对应12月3日赛前）</span><span class="tag tg-match">球员与教练</span></div><div class="card-brief">利物浦迎战桑德兰前有五名球员因伤缺席。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>懂球帝编译的GOAL赛前报道写明，利物浦将在12月3日主场迎战桑德兰。报道列出埃基蒂克、康纳·布拉德利、乔瓦尼·莱奥尼、加克波和亚罗什因伤缺阵，并称利物浦没有停赛球员。桑德兰方面则有多名伤员，穆尼耶停赛。以上内容是12月1日发布的赛前伤停信息，名单可能在开球前变化；报道附带的预计首发也仅是预测，本条不把预测名单视作官方首发。</p><a class="source-link" href="https://m.dongqiudi.com/xinwen/303491" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+</div>
+<div class="section" id="s-analysis"><div class="section-header" style="background:#ecfdf5;border-left:4px solid #16a34a"><span class="icon">📊</span><h2>深度分析</h2><span class="count">1 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')"><div class="card-num">16</div><div class="card-main"><h3>曼城就阿森纳2比2一战的五项判罚向Pro Ref正式申诉<span class="tag tag-unconfirmed">🔹 网页来源</span></h3><div class="card-meta"><span class="src">Sky Sports独家报道</span><span class="t">北京时间12月1日18:19（英国当地12月1日10:19；原始事件发生于11月29日）</span><span class="tag tg-match">深度分析</span></div><div class="card-brief">曼城就阿森纳2比2一战的五项判罚向Pro Ref正式申诉。依据来源页面所列事实整理。</div></div><div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事件信息</h4><p>Sky Sports报道，曼城在与阿森纳2比2战平后，就五项判罚问题致函裁判机构Pro Ref。焦点之一是格瓦迪奥尔头球击中维克托·约克雷斯手臂、曼城认为应判点球；报道还提到多库疑似遭拉扯、阿森纳第二个扳平球前多纳鲁马受到冲撞，以及道曼对格伊的铲球。Pro Ref已确认收到信件，将与曼城讨论。马雷斯卡表示尚未收到道歉。现阶段这是俱乐部申诉及裁判机构受理，并非官方认定判罚错误；申诉事项、专家意见和最终裁决应分开看待。</p><a class="source-link" href="https://www.skysports.com/football/news/13618539/man-city-complain-to-pro-ref-about-five-separate-incidents-in-controversial-arsenal-draw" target="_blank" rel="noopener noreferrer">查看来源</a></div></div>
+</div>
+<footer class="footer">⚽ 足球日报 · 2026-12-02 · 16 条 · 5 个板块<br>新闻报道时间与事件时间分别标示；转会传闻及媒体估计不代表官方确认。⚠️ 本日报以可核实公开报道为限；转会板块暂无可确认新增消息。</footer></div></body></html>
