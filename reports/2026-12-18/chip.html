@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>🔬 芯片产业日报 · 2026-12-15 · 22 条资讯</title><style>
+:root { --bg:#f7f8fa; --card-bg:#fff; --text:#111827; --muted:#6b7280; --accent:#10b981; --border:#e5e7eb; --radius:10px; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif; padding-bottom:60px; }
+.container { max-width:960px; margin:0 auto; padding:0 16px; }
+.cover { text-align:center; padding:56px 20px 40px; background:linear-gradient(135deg,#0f3b2c,#1a4a3a,#10b981); border-radius:0 0 20px 20px; margin:0 -16px 24px; }
+.cover h1 { font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:1px; }
+.cover .sub { margin-top:10px; color:#6ee7b7; font-size:0.95rem; }
+.cover .badge { display:inline-block; margin-top:16px; padding:6px 18px; border-radius:999px; background:#ffffff1a; border:1px solid #ffffff33; color:#d4f5e9; font-size:0.8rem; }
+.toc { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px 20px; margin-bottom:24px; }
+.toc-title { font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:10px; }
+.toc-list { list-style:none; display:flex; flex-wrap:wrap; gap:8px; }
+.toc-list a { display:inline-block; padding:6px 14px; border-radius:999px; background:var(--bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:0.82rem; transition:all .2s; }
+.toc-list a:hover { border-color:var(--accent); color:var(--accent); }
+.section { margin-bottom:28px; }
+.section-header { display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:var(--radius); margin-bottom:12px; }
+.section-header .icon { font-size:1.2rem; }
+.section-header h2 { font-size:1.05rem; font-weight:700; flex:1; }
+.section-header .count { font-size:0.75rem; color:var(--muted); background:var(--bg); padding:3px 10px; border-radius:999px; }
+.empty-section { color:var(--muted); font-size:0.85rem; padding:12px 16px; }
+.metric-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.metric-group-label { grid-column:1/-1; font-size:0.78rem; font-weight:700; color:var(--accent); padding:8px 2px 2px; }
+.metric-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:12px 12px 10px; }
+.metric-label { font-size:0.72rem; color:var(--muted); font-weight:700; letter-spacing:0.5px; }
+.metric-value { font-size:1.15rem; font-weight:800; color:var(--text); margin-top:4px; font-variant-numeric:tabular-nums; }
+.metric-change { font-size:0.72rem; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; }
+.metric-change.pos { color:#15803d; }
+.metric-change.neg { color:#b91c1c; }
+.metric-change.flat { color:var(--muted); }
+.metric-explain { font-size:0.68rem; color:var(--muted); margin-top:6px; line-height:1.5; }
+.card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:10px; overflow:hidden; transition:box-shadow .2s; }
+.card:hover { box-shadow:0 4px 14px rgba(0,0,0,.08); }
+.card-top { display:flex; align-items:flex-start; gap:12px; padding:14px 16px; cursor:pointer; }
+.card-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; background:var(--bg); color:var(--accent); margin-top:2px; }
+.card-main { flex:1; min-width:0; }
+.card-main h3 { font-size:0.95rem; font-weight:600; line-height:1.45; }
+.card-meta { font-size:0.75rem; color:var(--muted); margin-top:5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.card-brief { font-size:0.85rem; color:var(--muted); margin-top:6px; line-height:1.6; }
+.card-arrow { flex-shrink:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--muted); transition:transform .3s; margin-top:4px; }
+.card.open .card-arrow { transform:rotate(180deg); color:var(--accent); }
+.card-detail { display:none; border-top:1px solid var(--border); padding:14px 16px; }
+.card.open .card-detail { display:block; }
+.card-detail h4 { font-size:0.85rem; color:var(--accent); margin-bottom:8px; }
+.card-detail p { font-size:0.88rem; line-height:1.75; color:#374151; margin-bottom:10px; }
+.card-detail .source-link { display:inline-block; font-size:0.8rem; color:var(--accent); text-decoration:none; padding:4px 12px; border-radius:6px; background:#eff6ff; border:1px solid #bfdbfe; }
+.card-detail .source-link:hover { background:#dbeafe; }
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.7rem; font-weight:700; }
+.tag-verified { background:#16a34a33; color:#15803d; margin-left:6px; }
+.tag-unconfirmed { background:#d9770633; color:#92400e; margin-left:6px; }
+.tag-analysis { background:#7c3aed33; color:#6d28d9; margin-left:6px; }
+.tg-tech { background:#ecfdf5; color:#047857; }
+.tg-company { background:#eff6ff; color:#1d4ed8; }
+.tg-opinion { background:#f5f3ff; color:#6d28d9; }
+.tg-policy { background:#fef2f2; color:#b91c1c; }
+.footer { text-align:center; padding:28px 0 12px; font-size:0.78rem; color:var(--muted); border-top:1px solid var(--border); margin-top:32px; line-height:1.8; }
+@media (max-width:640px) { .cover h1 { font-size:1.7rem; } .card-top { padding:12px; gap:10px; } }
+</style><body><a href="/reports/" style="display:block;padding:12px 20px;color:#6b7280;text-decoration:none;font-size:13px;font-family:PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif;">← Back to Reports</a><div class="container"><div class="cover"><h1>🔬 芯片产业日报 · 2026-12-18</h1><div class="sub">技术、制造与产业资本动态</div><div class="badge">2026-12-18 · 22 条资讯 · 4 个板块 · 北京时间</div></div><nav class="toc"><div class="toc-title">目录 · 点击卡片展开详情</div><ul class="toc-list"><li><a href="#s-tech">技术与工艺 6</a></li><li><a href="#s-company">公司与资本 8</a></li><li><a href="#s-opinion">观点与预测 4</a></li><li><a href="#s-policy">政策与管制 4</a></li></ul></nav><div class="section" id="s-tech"><div class="section-header" style="background:#ecfdf5;border-left:4px solid #10b981"><span class="icon">🔬</span><h2>技术与工艺</h2><span class="count">6 条</span></div>
+<div class="card open">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">1</div>
+<div class="card-main"><h3>联电与 Silicon Box 验证面板级封装与硅桥整合</h3>
+<div class="card-meta"><span class="src">联电</span><span class="t">北京时间12月16日</span><span class="tag tg-tech">✅ 官宣</span></div>
+<div class="card-brief">双方已展示面板级重布线中介层、硅桥与深沟槽电容的整合方案。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>联电和新加坡封装企业 Silicon Box 于12月16日宣布合作推进面板级封装商业化，并披露已经完成一项整合演示。方案将 Silicon Box 的面板尺寸重布线层中介层，与联电的硅桥和深沟槽电容技术结合，目标是为采用小芯片架构的产品整合运算、高带宽存储和电源管理。硅桥承担芯片间连接，深沟槽电容侧重电源传输所需的局部电容，面板中介层则提供系统布线载体。两家公司将人工智能加速器和高性能计算列为目标应用。Silicon Box 表示其面板中介层具备爬坡准备，联合公告披露的是验证成果和商业化方向，产能与量产日程仍待公布。</p><p class="source"><a class="source-link" href="https://www.umc.com/en/News/press_release/Content/technology_related/20261216" target="_blank" rel="noopener">查看来源：联电</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">2</div>
+<div class="card-main"><h3>SK 海力士用系统仿真对比下一代 HBM 存储单元</h3>
+<div class="card-meta"><span class="src">SK 海力士</span><span class="t">12月15日旧金山当地（北京时间12月15日至16日，时刻不详）</span><span class="tag tg-tech">🔹 会议论文</span></div>
+<div class="card-brief">研究把三种候选存储单元放进同一套 16 层 HBM 和大模型服务分析框架。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>SK 海力士与佐治亚理工学院、加州大学圣迭戈分校合作，在12月15日旧金山 IEDM 报告了面向下一代高带宽存储的系统与技术协同优化平台。研究将硅基三维 DRAM、基于非晶氧化物半导体的三维 DRAM、以及同类材料路线的三维铁电存储放入十六层 HBM 比较框架，观察单元特性如何影响大模型服务的性能和能效。团队提出，高端服务和大规模免费服务可能适合不同的器件路线，公司新闻稿分别讨论了氧化物三维 DRAM 和三维铁电存储的适用性。论文新增的是从器件到服务器的评估方法和结果，商用产品采用何种单元及何时交付仍待披露。</p><p class="source"><a class="source-link" href="https://news.skhynix.com/en/hbm-stco-in-iedm-2026/" target="_blank" rel="noopener">查看来源：SK 海力士</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">3</div>
+<div class="card-main"><h3>SK 海力士展示 176 层铁电 NAND 芯片</h3>
+<div class="card-meta"><span class="src">IEEE IEDM、DIGITIMES</span><span class="t">12月14日旧金山上午（北京时间12月15日）</span><span class="tag tg-tech">🔹 会议论文</span></div>
+<div class="card-brief">论文报告芯片级铁电 NAND 演示，并估算其每比特读取能耗有望下降约三成。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>IEEE 的 IEDM 技术议程把这项报告安排在当地12月14日上午的铁电存储专场。SK 海力士展示的是一颗采用多晶硅沟道结构的176层铁电 NAND 芯片，研究意在沿用成熟 NAND 制造路线中的部分设计和工艺，同时借助铁电材料的极化特性降低读取能耗。DIGITIMES 报道称，论文给出的每比特读取能耗潜在降幅约为32%，应用背景包括人工智能推理中的存储访问。这个比例对应论文讨论的器件读取条件，和整块固态硬盘的能耗口径不同。对产业化而言，可从后续披露的耐久性、数据保持能力和量产良率判断它能否进入实际存储产品。</p><p class="source"><a class="source-link" href="https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=20" target="_blank" rel="noopener">查看来源1：IEEE IEDM、DIGITIMES</a> <a class="source-link" href="https://www.digitimes.com/news/a20261215VL224/sk-hynix-nand-data-ieee-production.html" target="_blank" rel="noopener">查看来源2：IEEE IEDM、DIGITIMES</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">4</div>
+<div class="card-main"><h3>媒体称英特尔为 EMIB 导入东丽定制键合设备</h3>
+<div class="card-meta"><span class="src">TrendForce 转引日经</span><span class="t">北京时间12月16日报道，合作时间不详</span><span class="tag tg-tech">🔹 传闻</span></div>
+<div class="card-brief">报道将封装扩产的约束指向基板制造中的硅桥键合精度和设备供应。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>集邦科技12月16日转引日经消息称，英特尔正在与日本东丽工程合作，引入面向 EMIB 的定制键合设备。报道指现阶段定制机台数量有限，英特尔正协调把设备分配给日本揖斐电、新光电气及台湾欣兴等基板供应商。EMIB 把小型硅桥嵌入封装基板，用于连接不同功能的裸片，增加的装配步骤使键合精度和基板制造质量成为扩产约束。报道提到谷歌和微软等潜在服务对象，相关内容属于媒体转述；设备实际到厂、验收及客户交付的时间均未披露。即使封装需求增长，这些设备和基板供应商的放量节奏也会影响产线可用产能。</p><p class="source"><a class="source-link" href="https://www.trendforce.com/news/2026/12/16/news-intel-reportedly-taps-japans-toray-for-custom-bonding-equipment-to-scale-emib-amid-substrate-bottlenecks/" target="_blank" rel="noopener">查看来源：TrendForce 转引日经</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">5</div>
+<div class="card-main"><h3>Solidigm 披露 240 层 PLC NAND 的编程方案</h3>
+<div class="card-meta"><span class="src">IEEE IEDM</span><span class="t">12月15日旧金山上午（北京时间12月16日）</span><span class="tag tg-tech">🔹 会议论文</span></div>
+<div class="card-brief">会议论文把重点放在每单元五比特 NAND 的编程收敛及可靠性。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>IEEE 的 IEDM 议程于旧金山当地12月15日上午设立 NAND 与 DRAM 技术专场，Solidigm 在其中介绍适用于240层 PLC NAND 的定时选择性慢编程收敛方案。PLC 每个存储单元记录五个比特，相应的状态区分要求高于每单元记录四个比特的 QLC。议程称，这套编程方法的目标是在提高存储密度的同时维持可用的可靠性，为降低单位存储成本探索路径。同场还有其他厂商的 NAND 和 DRAM 器件论文，技术阶段及测试口径各不相同。现有公开议程记录的是编程方法和研究目标，规模生产条件、具体产品规格以及客户验证安排仍待公开。这类器件研究关注的是在更密集的电荷状态之间维持读写裕量，产业应用仍需结合控制器和纠错方案验证。</p><p class="source"><a class="source-link" href="https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=44" target="_blank" rel="noopener">查看来源：IEEE IEDM</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">6</div>
+<div class="card-main"><h3>华为定制 HBM 论文列入下一届 ISSCC 预告</h3>
+<div class="card-meta"><span class="src">Tom’s Hardware</span><span class="t">北京时间12月13日报道，会议拟于2027年2月举行</span><span class="tag tg-tech">🔹 会议预告</span></div>
+<div class="card-brief">媒体根据会议资料披露了宽接口、存储控制器和混合键合设计。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>Tom’s Hardware 在北京时间12月13日据会议资料报道，华为计划于2027年2月举行的 ISSCC 介绍一项定制高带宽存储研究。论文标题列出的设计包括64通道、4096位数据接口、存储控制器，以及五层晶圆对晶圆混合键合。报道将这条路线与行业标准 HBM4 作比较，指出扩大接口宽度能为带宽设计提供另一种取舍，每个数据引脚的传输速率可以与总接口宽度一起调整。论文预告提供的是结构与接口信息，芯片实测、系统集成及制造良率的完整数据要等待会议论文披露。计划报告的时间和本轮公开报道的日期分别标注。在完整报告公开前，宽接口可以用于理解路线选择，实际带宽和使用场景还需要结合工作速率及搭载平台来看。</p><p class="source"><a class="source-link" href="https://www.tomshardware.com/pc-components/dram/huawei-to-detail-new-64-channel-4-096-bit-custom-hbm-at-trade-show-5-layer-hybrid-bonded-design-doubles-hbm4-width-to-bypass-chinas-process-limits" target="_blank" rel="noopener">查看来源：Tom’s Hardware</a></p></div></div></div><div class="section" id="s-company"><div class="section-header" style="background:#eff6ff;border-left:4px solid #3b82f6"><span class="icon">🏢</span><h2>公司与资本</h2><span class="count">8 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">7</div>
+<div class="card-main"><h3>美光发布季度实绩，确认 2027 年 HBM 供货已售罄</h3>
+<div class="card-meta"><span class="src">美光</span><span class="t">12月17日美东盘后（北京时间12月18日）</span><span class="tag tg-company">✅ 官宣</span></div>
+<div class="card-brief">正式财报给出实际利润率，管理层同时更新了 HBM 出货与送样进度。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>美光在美东12月17日盘后公布2027财年第一季度业绩。按美国会计准则，季度毛利率为86.7%，稀释每股收益为41.19美元。公司披露季度净资本支出117.3亿美元，调整后自由现金流365.2亿美元。电话会讲稿进一步确认，美光2027自然年度的 HBM 供应已售罄，相关定价与供货量也已敲定。管理层预期 HBM4 的比特出货量将于2027年初超过 HBM3E，并披露 HBM4E 已开始向多家客户送样。财报中的利润和现金流属于已经结束的财季，供货锁定、世代切换以及送样则反映后续自然年度的业务安排。公司还宣布每股派发十五美分现金股息，计划于次年一月十三日支付。电话会上，美光称新一代产品使用三十二吉比特容量的存储裸片，并采用先进晶圆代工逻辑底座。若客户验证顺利，两项设计变动将影响单堆叠容量与接口性能。</p><p class="source"><a class="source-link" href="https://micron.gcs-web.com/node/51311/pdf#page=1" target="_blank" rel="noopener">查看来源1：美光</a> <a class="source-link" href="https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3" target="_blank" rel="noopener">查看来源2：美光</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">8</div>
+<div class="card-main"><h3>美光拟在纽约州投资 250 亿美元建设 HBM 封装基地</h3>
+<div class="card-meta"><span class="src">美光</span><span class="t">12月17日美东09:20（北京时间12月17日22:20）</span><span class="tag tg-company">✅ 官宣</span></div>
+<div class="card-brief">主基地计划从2031年支持生产，2028年先在 Wolfspeed 现有洁净室设试验线。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>美光在美东12月17日宣布，计划在纽约州马西投资250亿美元建设其在美国的首个 HBM 先进封装基地。新设施将设置面向研发和规模制造的洁净室，美光预计项目全面建成后将带来约1.8万个岗位，其中包括约3000个美光直接岗位。公告把投产安排分为两个阶段：美光先租用相邻的 Wolfspeed 厂区部分现有洁净室，计划在2028年建立封装研发与小批量试验线；新基地预计从2031年起支持 HBM 生产。两家公司另拟联合开发未来 HBM 所需的材料和封装技术。试验线和主基地分别对应工艺开发准备与长期产能建设。纽约州和美光还将等额支持一项总额一亿五千万美元的社区投资基金。此次封装项目补充了美光此前在纽约州克莱、爱达荷州博伊西和弗吉尼亚州马纳萨斯披露的美国制造与研发安排，马西项目将重点承担高带宽存储的后段工序。</p><p class="source"><a class="source-link" href="https://micron.gcs-web.com/node/51301/pdf#page=1" target="_blank" rel="noopener">查看来源：美光</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">9</div>
+<div class="card-main"><h3>台积电官宣得州 2 纳米晶圆厂计划</h3>
+<div class="card-meta"><span class="src">台积电</span><span class="t">12月17日美国当地公告（北京时间12月17日至18日，时刻不详）</span><span class="tag tg-company">✅ 官宣</span></div>
+<div class="card-brief">布拉索斯县项目预计资本开支约226亿美元，已启动购地和部分长交期采购。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>台积电12月17日宣布拟在美国得州布拉索斯县建设并运营先进晶圆厂，计划采用2纳米制程，预计项目资本支出约226亿美元。公司披露已开始购地，并向供应链合作伙伴订购定制半导体设备及交期较长的厂务部件，相关场外工作已经启动。公告预计项目可直接提供超过2000个高科技岗位。台积电在美国已有华盛顿州卡默斯和亚利桑那州凤凰城制造设施，因此得州工厂建成后将成为其在美国的第三处制造据点。公告给出了节点、选址及投资估算，后续建厂节点、装机节奏和量产时点仍需进一步披露。台积电在公告中称项目获得美国联邦政府、得州及地方相关方的支持，并将继续与当地社区沟通。美国现有布局还包括得州奥斯汀和加州圣何塞的设计中心，布拉索斯县新增的是面向先进节点的制造项目。</p><p class="source"><a class="source-link" href="https://pr.tsmc.com/system/files/newspdf/attachment/292ba38fd62413d47da1c1c46f22f17c9b82ca3b/TSMC%20Announces%20Plan%20to%20Build%20and%20Operate%20an%20Advanced%20Semiconductor%20Fab%20in%20Texas%20%28E%29_final_wmn.pdf#page=1" target="_blank" rel="noopener">查看来源：台积电</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">10</div>
+<div class="card-main"><h3>苹果与美光签约，为自研 5G 调制解调器采购美国制内存</h3>
+<div class="card-meta"><span class="src">苹果</span><span class="t">12月16日美国当地公告（北京时间12月16日至17日，时刻不详）</span><span class="tag tg-company">✅ 官宣</span></div>
+<div class="card-brief">协议包含约85亿美元直接财务承诺，专用 LPDDR5X 预计2028年开产。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>苹果和美光在美国当地12月16日公布一组协议，核心是为苹果自研的5G蜂窝调制解调器联合开发内存方案。双方称协议包含约85亿美元直接财务承诺，内存产品将由美光弗吉尼亚州马纳萨斯工厂供应。该方案采用美光1α工艺制造 LPDDR5X，预计2028年开始生产，供应安排延续至2030年以后。美光表示将为马纳萨斯产能追加超过10亿美元投资，使其在弗吉尼亚州多年的累计投资超过35亿美元。对这条供应链，苹果公告明确了器件用途、工艺、工厂和预定开产年份，量产后的具体出货节奏仍待披露。这里的存储部件对应蜂窝通信芯片使用的低功耗内存，协议由终端产品所需的定制开发与制造承诺共同构成。</p><p class="source"><a class="source-link" href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" target="_blank" rel="noopener">查看来源：苹果</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">11</div>
+<div class="card-main"><h3>媒体称 SK 海力士考虑在日本建设封测与研发据点</h3>
+<div class="card-meta"><span class="src">Tom’s Hardware 转引日经</span><span class="t">北京时间12月16日报道，投资决定时间不详</span><span class="tag tg-company">🔹 传闻</span></div>
+<div class="card-brief">报道所述意向包括日本宫城县后段设施和东京都市圈研发中心。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>Tom’s Hardware 在北京时间12月16日转引日经消息称，SK 海力士在评估首次于日本建立封装测试设施和研发中心的方案。报道指封测设施优先考虑宫城县，理由包括周边设备供应商和基础设施；研发中心可能位于东京都市圈，以便招聘并与当地高校合作。媒体估算封测项目投资可能为2000亿至5000亿日元。报道同时指出，拟议设施的产品范围尚未披露，是否只面向 HBM 或兼顾常规 DRAM 及 NAND 仍待确认。上述地点、投资额和用途属于报道中的计划或估算，实际项目还要看公司披露和相关方面的决定。报道还提到公司曾考虑在日本建设前段晶圆厂，现阶段披露的讨论更集中于后段封装测试和本地研发合作。</p><p class="source"><a class="source-link" href="https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-eyes-up-to-usd3-1-billion-for-its-first-japanese-chip-packaging-plant-and-r-and-d-hub-memory-giant-passed-on-a-full-wafer-fab-over-tech-transfer-concerns" target="_blank" rel="noopener">查看来源：Tom’s Hardware 转引日经</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">12</div>
+<div class="card-main"><h3>瑞萨拟接手夏普龟山二厂，改造为功率半导体生产基地</h3>
+<div class="card-meta"><span class="src">瑞萨电子</span><span class="t">12月15日日本当地公告（北京时间12月15日至16日，时刻不详）</span><span class="tag tg-company">✅ 官宣</span></div>
+<div class="card-brief">交易作价850亿日元，厂区计划支持300毫米晶圆和前后段一体化生产。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>瑞萨电子和夏普12月15日宣布签署不动产买卖协议，瑞萨将以850亿日元收购夏普龟山二厂的土地、建筑及相关设施，计划于2027年4月9日交割。该厂原用于生产液晶面板，瑞萨拟使用现有建筑和基础设施，改造洁净室、安装设备并完成品质认证，再启动功率半导体量产。公司称厂区能够容纳300毫米晶圆产线，可把前段制造和后段工序布置在同一基地。拟议产品包括功率 MOSFET，未来还考虑扩充面向人工智能数据中心的模拟半导体及其他行业产品。双方同时表示将探索下一代技术合作，具体细节留待后续讨论。</p><p class="source"><a class="source-link" href="https://www.renesas.com/en/about/newsroom/renesas-and-sharp-enter-agreement-renesas-acquire-sharp-s-kameyama-plant-no-2-and-begin-exploring" target="_blank" rel="noopener">查看来源：瑞萨电子</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">13</div>
+<div class="card-main"><h3>Keystone Microtech 拟提高资本支出，扩大测试探针卡供应</h3>
+<div class="card-meta"><span class="src">DIGITIMES、Bits &amp; Bites</span><span class="t">北京时间12月15日（原始事件为当天法说会）</span><span class="tag tg-company">🔹 法说会报道</span></div>
+<div class="card-brief">公司预计2027年资本支出超过新台币4亿元，扩充晶圆测试用探针卡产能。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>Keystone Microtech 在12月15日法说会提出，计划把2027年资本支出提高到新台币4亿元以上，以因应人工智能芯片测试需求，并扩大晶圆测试用探针卡的产能。DIGITIMES 将扩产与争取欧美客户联系起来，报道还称公司预计2026年营收较上年增加约30%。探针卡在晶圆被切割前与裸片接触，完成电气检测及筛选。报道汇总显示，探针卡营收占比已由2025年的36%升至2026年前三季的50%，公司预期2027年达到55%至60%。资本支出和营收占比分别反映投入安排和产品结构预期，后续可用实际设备采购与出货核对。报道还指出，资本支出的增加与高价值芯片对测试的要求有关，公司希望借此提高在国际客户供应体系中的参与度。</p><p class="source"><a class="source-link" href="https://www.digitimes.com/news/a20261216PD222.html" target="_blank" rel="noopener">查看来源1：DIGITIMES、Bits &amp; Bites</a> <a class="source-link" href="https://bits-and-bites.com/en/semiconductor-briefing-en-2026-12-18/" target="_blank" rel="noopener">查看来源2：DIGITIMES、Bits &amp; Bites</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">14</div>
+<div class="card-main"><h3>源杰科技披露约17.8亿元大功率激光器芯片订单</h3>
+<div class="card-meta"><span class="src">证券时报·e公司</span><span class="t">北京时间12月15日晚披露，收单时刻不详</span><span class="tag tg-company">✅ 公告转述</span></div>
+<div class="card-brief">金额为不含税订单额，交付与确认收入节奏取决于履约和产能爬坡。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>证券时报转述源杰科技12月15日晚公告称，公司近日收到一名客户的大功率激光器芯片采购订单，金额约17.8亿元人民币，采用不含税口径。公告将其归为日常经营订单，部分产品型号可视实际情况调整，交付时间和收入确认节奏仍取决于履约及产能爬坡。公司主营半导体激光器芯片，产品面向电信与数据中心等市场，已有从芯片设计、晶圆制造到加工和测试的业务链，生产环节覆盖外延生长和光波导制作等工艺。报道还提到公司此前披露的苏州光电半导体研发与制造项目，后续可结合项目建设和实际交货进度观察产能兑现。</p><p class="source"><a class="source-link" href="https://egs.stcn.com/news/detail/2374104.html" target="_blank" rel="noopener">查看来源：证券时报·e公司</a></p></div></div></div><div class="section" id="s-opinion"><div class="section-header" style="background:#f5f3ff;border-left:4px solid #8b5cf6"><span class="icon">💬</span><h2>观点与预测</h2><span class="count">4 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">15</div>
+<div class="card-main"><h3>Omdia 预计通用 DRAM 价格或从 2028 年开始回落</h3>
+<div class="card-meta"><span class="src">路透社转引 Omdia</span><span class="t">12月15日韩国当地（北京时间12月15日，时刻不详）</span><span class="tag tg-opinion">🔹 机构预测</span></div>
+<div class="card-brief">机构预计2027年仍偏紧，新增供应在2028年后可能改变供需格局。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>路透社12月15日从首尔报道，Omdia 预计这一轮存储芯片短缺将在2027年延续，随后行业供给可能超过需求。按该机构演示材料，对于通用 DRAM，其基准情景为2027年价格上涨30%，2028年下跌12%，2029年再跌30%。该机构分析认为，部分人工智能云厂商及大型云服务商可能在通胀和融资压力下放慢资本支出，这会影响数据中心的存储需求。以上涨跌幅均为 Omdia 对通用 DRAM 的预测口径。评估该情景时，尤其要看新产能的投放进度和云厂商实际采购变化，企业级产品与消费级产品的定价也可能有各自的节奏。这一预测将阶段性的供应紧张和较长期的价格下行放在同一条时间轴上，转折时点取决于产能兑现及需求走向。</p><p class="source"><a class="source-link" href="https://www.streetinsider.com/Reuters/Memory%2Bchip%2Bprices%2Bset%2Bto%2Bslide%2Bfrom%2B2028%2Bas%2Bsupply%2Boutpaces%2Bdemand/27474702.html" target="_blank" rel="noopener">查看来源：路透社转引 Omdia</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">16</div>
+<div class="card-main"><h3>Yole 预计 AI 推理将推动 2031 年 NAND 营收达到 7200 亿美元</h3>
+<div class="card-meta"><span class="src">DIGITIMES 转引 Yole</span><span class="t">北京时间12月16日报道（原始预测发布时间不详）</span><span class="tag tg-opinion">🔹 机构预测</span></div>
+<div class="card-brief">预测的主要驱动是推理基础设施扩大企业级闪存使用。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>DIGITIMES 在12月16日报道，Yole Group 估计2026年全球 NAND 闪存营收约3300亿美元，到2031年可能达到约7200亿美元。该机构把增长主要归因于人工智能推理带动企业级固态硬盘需求。另据 Global Advanced Packaging 转述，Yole 讨论了高带宽 NAND 在服务器、旗舰手机和人工智能个人电脑中的潜在市场，同时把晶圆消耗及相应供应条件列为约束。两组数字对应不同概念，7200亿美元是对整个 NAND 市场年度营收的预测，高带宽 NAND 的潜在用途则取决于产品经济性和供给。模型给出的规模仍会随企业级订单、实际产量与价格变化。这份预测仍把企业级固态硬盘作为需求主体。服务器对存储容量的新增需求如何转化为采购量，也涉及闪存厂商配套供货和样品验证。</p><p class="source"><a class="source-link" href="https://www.digitimes.com/news/a20261216VL224.html" target="_blank" rel="noopener">查看来源1：DIGITIMES 转引 Yole</a> <a class="source-link" href="https://globaladvancedpackaging.net/ai-boosts-nand-revenue-to-720-billion-by-2031-and-opens-a-34-billion-high-bandwidth-nand-opportunity-but-wafer-heavy-economics-make-its-take-off-conditional/" target="_blank" rel="noopener">查看来源2：DIGITIMES 转引 Yole</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">17</div>
+<div class="card-main"><h3>集邦称全球前十大晶圆代工厂第三季营收环比增加 13.9%</h3>
+<div class="card-meta"><span class="src">TrendForce 集邦科技</span><span class="t">北京时间12月10日（原始季度研究发布日期）</span><span class="tag tg-opinion">🔹 机构研究</span></div>
+<div class="card-brief">先进节点带动出货，成熟节点的外围芯片需求和调价也贡献增长。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>集邦科技12月10日发布的季度调查显示，全球前十大晶圆代工厂2026年第三季合计营收约609.4亿美元，环比增加13.9%。集邦将先进节点增长归因于新款手机和高性能运算带动晶圆出货，在成熟节点则观察到手机备货、人工智能相关外围芯片订单，以及部分代工厂下半年提价逐步体现。研究机构预计，高性能运算客户的订单将在第四季度继续支撑台积电和三星的5/4纳米及更先进节点产能利用率。季度营收总额反映出货结构和定价的共同变化，各代工厂的成熟制程与先进制程业务组合仍有差异，第四季度利用率为机构预期。</p><p class="source"><a class="source-link" href="https://www.trendforce.com.tw/presscenter/news/20261210-13348.html" target="_blank" rel="noopener">查看来源：TrendForce 集邦科技</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">18</div>
+<div class="card-main"><h3>第三代半导体年会讨论算力供电中的国产 SiC 器件</h3>
+<div class="card-meta"><span class="src">行家说三代半、电子工程专辑</span><span class="t">北京时间12月17日（原始事件为当天年会议程）</span><span class="tag tg-opinion">🔹 行业观点</span></div>
+<div class="card-brief">国内厂商从芯片与封装协同、上游材料和应用验证讨论规模化落地。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>12月17日，行家说第三代半导体年会围绕人工智能数据中心供电、碳化硅及氮化镓规模化应用设置专题。格灵诺半导体曾光在演讲中从高压供电架构出发，提出器件要同时满足效率、功率和寿命要求，并介绍了将芯片设计与封装联合考虑的思路。按会议报道，格灵诺面向固态变压器、固态断路器和电源单元布局不同电压与电阻等级的产品，产品陆续处在送样或量产阶段。浙江晶瑞、三安半导体、芯粤能、南砂晶圆和海目芯微等厂商另参加了碳化硅放量讨论，涉及上下游企业各自面对的应用导入及产能问题。相关进展按厂商在会上的表述记录。这场讨论也把数据中心供电纳入第三代半导体的应用比较。演讲提到，同一种材料路线需要针对不同供电位置选择器件电压等级，并在芯片和模块封装上共同优化高压运行条件与可靠性。</p><p class="source"><a class="source-link" href="https://www.eet-china.com/mp/a547410.html" target="_blank" rel="noopener">查看来源：行家说三代半、电子工程专辑</a></p></div></div></div><div class="section" id="s-policy"><div class="section-header" style="background:#fef2f2;border-left:4px solid #dc2626"><span class="icon">📜</span><h2>政策与管制</h2><span class="count">4 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">19</div>
+<div class="card-main"><h3>美国参院出口管制听证举行，议员追问英伟达芯片销售审查</h3>
+<div class="card-meta"><span class="src">美国参院、Axios</span><span class="t">12月17日美东09:00开场（北京时间12月17日22:00）</span><span class="tag tg-policy">🔹 听证进展</span></div>
+<div class="card-brief">听证进入证词阶段，商务部长回应了涉 Megaspeed 的执法时序和职责质询。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>美国参议院银行委员会于美东12月17日举行出口管制监督听证，商务部长霍华德·卢特尼克出席作证。Axios 报道，议员追问商务部何时得知新加坡企业 Megaspeed 涉及英伟达先进芯片销售的情况，以及对涉嫌转运的线索是否及时采取行动。卢特尼克否认有不当行为，对有关处理顺序的报道提出异议，并在答问中谈及其他政府官员的职责。会议新增的是委员当面追问和部长公开答辩，涉及销售许可、分销链和执法时序。有关涉嫌转运的说法属于调查与质询中的内容，听证中的陈述需要与后续调查结论区分。官方预告确认本次会议以监督美国出口管制为主题。按 Axios 的报道，来自两党的议员都提出批评。各方发言涉及商务部在跨部门协调中的权限，也涉及何时应该对涉嫌转运的实体采取措施。</p><p class="source"><a class="source-link" href="https://www.banks.senate.gov/news/press-releases/this-morning-sen-banks-to-question-secretary-lutnick-at-senate-banking-hearing/" target="_blank" rel="noopener">查看来源1：美国参院、Axios</a> <a class="source-link" href="https://www.axios.com/2026/12/17/nvidia-congress-commerce-howard-lutnick" target="_blank" rel="noopener">查看来源2：美国参院、Axios</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">20</div>
+<div class="card-main"><h3>美国发布涉及背面供电半导体技术的出口管制规则</h3>
+<div class="card-meta"><span class="src">美国《联邦公报》、GovInfo</span><span class="t">12月15日美国当地（北京时间12月15日至16日，生效时刻不详）</span><span class="tag tg-policy">✅ 官方规则</span></div>
+<div class="card-brief">BIS 更新商业管制清单，征求意见将持续至2027年2月16日。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>美国商务部工业与安全局在12月15日《联邦公报》发布临时最终规则，修改《出口管理条例》对部分量子和半导体相关技术的管制。公告称，此轮调整新增四个出口管制分类编号，并修订四个现有编号。半导体项涉及开发和生产采用背面供电设计的某些软件与技术。规则把该设计描述为通过改进芯片供电来降低功耗损失并提升逻辑密度的路线。公报将2026年12月15日列为生效日，规定意见应在2027年2月16日之前送达 BIS。公司判断具体设计工具或工艺资料是否落入条款时，应以正式规则所列范围、适用条件及分类为准。</p><p class="source"><a class="source-link" href="https://www.govinfo.gov/app/details/FR-2026-12-15/2026-25447" target="_blank" rel="noopener">查看来源1：美国《联邦公报》、GovInfo</a> <a class="source-link" href="https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25509.pdf#page=4" target="_blank" rel="noopener">查看来源2：美国《联邦公报》、GovInfo</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">21</div>
+<div class="card-main"><h3>荷兰公开反对美国 MATCH 法案，欧洲行业团体要求协调应对</h3>
+<div class="card-meta"><span class="src">Agence Europe、路透社、techUK</span><span class="t">12月16日欧洲当地（北京时间12月16日至17日，时刻不详）</span><span class="tag tg-policy">🔹 立法动态</span></div>
+<div class="card-brief">荷兰首相表明反对立场，德法荷行业组织同日向欧洲领导人呼吁协调。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>荷兰首相罗布·耶滕12月16日表示，将尽力阻止美国拟议中的 MATCH 法案。路透社同日报道，德国、法国和荷兰的商业团体敦促欧洲领导人协调行动，反对美国通过立法推动盟友按照美方限制向中国出口半导体制造设备。英国行业组织 techUK 在12月17日的更新中称，相关年度国防授权法案在美国众议院因程序表决未推进而受阻。对于 ASML 等欧洲设备企业，争议集中在未来出口及服务条件、荷兰现行审批和美国拟议要求之间如何衔接。这里记录的是政府和行业立场及立法程序进展，具体义务以最终公布的立法文本为准。</p><p class="source"><a class="source-link" href="https://agenceurope.eu/en/bulletin/article/14005/5/semiconductor-exports-netherlands-alongside-france-germany-and-other-countries-will-do-everything-possible-to-block-us-match-act" target="_blank" rel="noopener">查看来源1：Agence Europe、路透社、techUK</a> <a class="source-link" href="https://www.fidelity.com/news/article/company-news/202612161100RTRSNEWSCOMBINED_L6N47R0YK_1" target="_blank" rel="noopener">查看来源2：Agence Europe、路透社、techUK</a> <a class="source-link" href="https://www.techuk.org/insights/news/global-tech-and-trade-policy-update-or-17-december-2026" target="_blank" rel="noopener">查看来源3：Agence Europe、路透社、techUK</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">22</div>
+<div class="card-main"><h3>欧盟理事会工作组将《芯片法案 2.0》列入议程</h3>
+<div class="card-meta"><span class="src">欧盟理事会、欧洲议会</span><span class="t">12月14日布鲁塞尔10:00（北京时间12月14日17:00）</span><span class="tag tg-policy">✅ 官方议程</span></div>
+<div class="card-brief">官方会议材料列出提案讨论，并拟请捷克半导体产业团体介绍监测工具。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>欧盟理事会竞争力与增长工作组的官方议程将《芯片法案 2.0》排入12月14日布鲁塞尔会议。理事会秘书处文件称，轮值主席国希望邀请捷克国家半导体产业集群介绍其为现行芯片法案第一支柱开发的监测工具，以供成员国讨论新提案时参考。欧洲议会程序页显示，委员会于2026年6月公布立法提案，9月已宣布一读转委员会。新提案沿用并更新欧盟半导体生态政策框架。此阶段公开文件涉及成员国层面讨论和外部陈述安排，后续还需关注协商文本和欧洲议会的立法程序，会议材料未给出表决结果。</p><p class="source"><a class="source-link" href="https://data.consilium.europa.eu/doc/document/CM-5401-2026-REV-1/en/pdf#page=1" target="_blank" rel="noopener">查看来源1：欧盟理事会、欧洲议会</a> <a class="source-link" href="https://data.consilium.europa.eu/doc/document/ST-16862-2026-INIT/en/pdf#page=1" target="_blank" rel="noopener">查看来源2：欧盟理事会、欧洲议会</a> <a class="source-link" href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026%2F0139%28COD%29" target="_blank" rel="noopener">查看来源3：欧盟理事会、欧洲议会</a></p></div></div></div><div class="footer">本报告按北京时间标注；跨时区事件注明当地日期。预测与分析均标明来源及性质。部分报道为预测或转述，详情以各卡片原文为准。</div></div></body></html>
