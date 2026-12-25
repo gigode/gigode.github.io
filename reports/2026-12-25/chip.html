@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>🔬 芯片产业日报 · 2026-12-15 · 22 条资讯</title><style>
+:root { --bg:#f7f8fa; --card-bg:#fff; --text:#111827; --muted:#6b7280; --accent:#10b981; --border:#e5e7eb; --radius:10px; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif; padding-bottom:60px; }
+.container { max-width:960px; margin:0 auto; padding:0 16px; }
+.cover { text-align:center; padding:56px 20px 40px; background:linear-gradient(135deg,#0f3b2c,#1a4a3a,#10b981); border-radius:0 0 20px 20px; margin:0 -16px 24px; }
+.cover h1 { font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:1px; }
+.cover .sub { margin-top:10px; color:#6ee7b7; font-size:0.95rem; }
+.cover .badge { display:inline-block; margin-top:16px; padding:6px 18px; border-radius:999px; background:#ffffff1a; border:1px solid #ffffff33; color:#d4f5e9; font-size:0.8rem; }
+.toc { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px 20px; margin-bottom:24px; }
+.toc-title { font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:10px; }
+.toc-list { list-style:none; display:flex; flex-wrap:wrap; gap:8px; }
+.toc-list a { display:inline-block; padding:6px 14px; border-radius:999px; background:var(--bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:0.82rem; transition:all .2s; }
+.toc-list a:hover { border-color:var(--accent); color:var(--accent); }
+.section { margin-bottom:28px; }
+.section-header { display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:var(--radius); margin-bottom:12px; }
+.section-header .icon { font-size:1.2rem; }
+.section-header h2 { font-size:1.05rem; font-weight:700; flex:1; }
+.section-header .count { font-size:0.75rem; color:var(--muted); background:var(--bg); padding:3px 10px; border-radius:999px; }
+.empty-section { color:var(--muted); font-size:0.85rem; padding:12px 16px; }
+.metric-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.metric-group-label { grid-column:1/-1; font-size:0.78rem; font-weight:700; color:var(--accent); padding:8px 2px 2px; }
+.metric-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:12px 12px 10px; }
+.metric-label { font-size:0.72rem; color:var(--muted); font-weight:700; letter-spacing:0.5px; }
+.metric-value { font-size:1.15rem; font-weight:800; color:var(--text); margin-top:4px; font-variant-numeric:tabular-nums; }
+.metric-change { font-size:0.72rem; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; }
+.metric-change.pos { color:#15803d; }
+.metric-change.neg { color:#b91c1c; }
+.metric-change.flat { color:var(--muted); }
+.metric-explain { font-size:0.68rem; color:var(--muted); margin-top:6px; line-height:1.5; }
+.card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:10px; overflow:hidden; transition:box-shadow .2s; }
+.card:hover { box-shadow:0 4px 14px rgba(0,0,0,.08); }
+.card-top { display:flex; align-items:flex-start; gap:12px; padding:14px 16px; cursor:pointer; }
+.card-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; background:var(--bg); color:var(--accent); margin-top:2px; }
+.card-main { flex:1; min-width:0; }
+.card-main h3 { font-size:0.95rem; font-weight:600; line-height:1.45; }
+.card-meta { font-size:0.75rem; color:var(--muted); margin-top:5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.card-brief { font-size:0.85rem; color:var(--muted); margin-top:6px; line-height:1.6; }
+.card-arrow { flex-shrink:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--muted); transition:transform .3s; margin-top:4px; }
+.card.open .card-arrow { transform:rotate(180deg); color:var(--accent); }
+.card-detail { display:none; border-top:1px solid var(--border); padding:14px 16px; }
+.card.open .card-detail { display:block; }
+.card-detail h4 { font-size:0.85rem; color:var(--accent); margin-bottom:8px; }
+.card-detail p { font-size:0.88rem; line-height:1.75; color:#374151; margin-bottom:10px; }
+.card-detail .source-link { display:inline-block; font-size:0.8rem; color:var(--accent); text-decoration:none; padding:4px 12px; border-radius:6px; background:#eff6ff; border:1px solid #bfdbfe; }
+.card-detail .source-link:hover { background:#dbeafe; }
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.7rem; font-weight:700; }
+.tag-verified { background:#16a34a33; color:#15803d; margin-left:6px; }
+.tag-unconfirmed { background:#d9770633; color:#92400e; margin-left:6px; }
+.tag-analysis { background:#7c3aed33; color:#6d28d9; margin-left:6px; }
+.tg-tech { background:#ecfdf5; color:#047857; }
+.tg-company { background:#eff6ff; color:#1d4ed8; }
+.tg-opinion { background:#f5f3ff; color:#6d28d9; }
+.tg-policy { background:#fef2f2; color:#b91c1c; }
+.footer { text-align:center; padding:28px 0 12px; font-size:0.78rem; color:var(--muted); border-top:1px solid var(--border); margin-top:32px; line-height:1.8; }
+@media (max-width:640px) { .cover h1 { font-size:1.7rem; } .card-top { padding:12px; gap:10px; } }
+</style><body><a href="/reports/" style="display:block;padding:12px 20px;color:#6b7280;text-decoration:none;font-size:13px;font-family:PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif;">← Back to Reports</a><div class="container"><div class="cover"><h1>🔬 芯片产业日报 · 2026-12-25</h1><div class="sub">技术、制造与产业资本动态</div><div class="badge">2026-12-25 · 22 条资讯 · 4 个板块 · 北京时间</div></div><nav class="toc"><div class="toc-title">目录 · 点击卡片展开详情</div><ul class="toc-list"><li><a href="#s-tech">技术与工艺 5</a></li><li><a href="#s-company">公司与资本 7</a></li><li><a href="#s-opinion">观点与预测 5</a></li><li><a href="#s-policy">政策与管制 5</a></li></ul></nav><div class="section" id="s-tech"><div class="section-header" style="background:#ecfdf5;border-left:4px solid #10b981"><span class="icon">🔬</span><h2>技术与工艺</h2><span class="count">5 条</span></div>
+<div class="card open">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">1</div>
+<div class="card-main"><h3>三星电机玻璃基板据报通过博通初步可靠性评估</h3>
+<div class="card-meta"><span class="src">TrendForce 转引 The Elec</span><span class="t">北京时间12月24日报道（评估完成时间不详）</span><span class="tag tg-tech">🔹 传闻</span></div>
+<div class="card-brief">测试对象是由台积电封测的成品，验证涉及玻璃芯基板。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>TrendForce 援引韩国媒体 The Elec 报道，三星电机面向 AI 芯片封装的玻璃基板通过了博通的初步可靠性评估。台积电负责封装和测试，样品包含 AI 芯片及被动元件，评估覆盖性能、电气特性和耐久性。原型沿用了有机基板的设计思路，把倒装芯片球栅阵列基板的有机芯换为玻璃芯，并在芯板两侧分别叠加绝缘材料和铜线路。报道指出，玻璃、铜与绝缘层经反复加热和冷却后，热膨胀差异会产生应力，带来翘曲或裂纹。此前日报关注三星电子在天安的面板级封装验证，这次新增信息是三星电机的玻璃芯基板在成品封装上通过首轮评估。样品仍需针对玻璃的物理特性优化设计，后续可观察复测结果、制程良率以及量产线安排。这一阶段的验证也为后续调整基板结构和封装设备参数提供了依据。</p><p><a class="source-link" href="https://www.trendforce.com/news/2026/12/24/news-samsung-electro-mechanics-glass-substrate-reportedly-passes-broadcoms-initial-tests-packaged-by-tsmc/" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">2</div>
+<div class="card-main"><h3>三星公开第二代 2 纳米移动芯片 Exynos 2700</h3>
+<div class="card-meta"><span class="src">三星半导体、GSMArena</span><span class="t">12月22日媒体确认（原始上架时刻不详，北京时间）</span><span class="tag tg-tech">✅ 官宣</span></div>
+<div class="card-brief">官方规格确认第二代 2 纳米 GAA 工艺及并排式封装。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>三星半导体在官网列出 Exynos 2700，采用第二代 2 纳米全环绕栅极工艺，搭配十核 CPU、Xclipse 970 GPU 及更新的神经网络处理单元。CPU 包含两颗 Arm C2-Ultra 核心及八颗 C2-Pro 核心。三星给出的代际提升上限分别为 CPU 性能百分之十九、GPU 性能百分之三十三，数值来自厂商测试。封装也做了调整，采用并排式设计改善散热路径，目标是在持续高负载下保持更稳定的运行。移动处理器目录把产品状态列为量产。这个状态说明产品进度，具体手机的搭载型号、供货地区和整机表现仍要由终端发布及测试确认。对于关注先进节点的读者，后续可分别跟踪终端实际搭载情况以及手机在持续图形和端侧推理负载下的散热表现。</p><p><a class="source-link" href="https://semiconductor.samsung.com/processor/mobile-processor/exynos-2700/" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://www.gsmarena.com/samsung_exynos_2700_features_specs-news-76019.php" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">3</div>
+<div class="card-main"><h3>山太士披露抗翘曲平衡膜已向封测客户出货</h3>
+<div class="card-meta"><span class="src">MoneyDJ、自由财经</span><span class="t">北京时间12月22日披露（原始出货月份为11月）</span><span class="tag tg-tech">✅ 公司披露</span></div>
+<div class="card-brief">平衡膜以应力补偿帮助控制晶圆及面板封装的翘曲。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>山太士董事长吴学宗表示，自研抗翘曲平衡膜自十一月起向一家专业封测厂正式出货，部分机种率先导入。晶圆或面板在先进封装制程中经历热循环，不同材料的热膨胀系数存在差异。该薄膜通过应力补偿控制翘曲，可承受高温、化学药品及真空等制程环境，并在工序结束后移除。以十二英寸晶圆片数计，现有月产能约二十万片，第二阶段生产线如期到位后，规划总月产能为四十五万片。公司同时提及晶圆代工客户仍在验证，其他客户也陆续送样。已经出货的是通过导入的部分机种，扩产数字是产线规划，实际供货节奏取决于各客户的量产与追加验证进度。对封装厂而言，可观察材料在更多设备及工艺组合中的适用性和批次稳定性。对已导入机种，还可以跟踪出货规模能否随客户产量扩大。</p><p><a class="source-link" href="https://m.moneydj.com/news/industry/d59e3395-7de3-48e2-b680-75b1bde9765b" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://ec.ltn.com.tw/article/breakingnews/5680627" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">4</div>
+<div class="card-main"><h3>MiniMax 联合国产 EDA 厂商推进芯片设计评测</h3>
+<div class="card-meta"><span class="src">证券时报转引中国基金报</span><span class="t">北京时间12月22日报道（合作签署时间不详）</span><span class="tag tg-tech">✅ 公司披露</span></div>
+<div class="card-brief">从模拟电路评测切入，并把合作扩展至数字设计和封装。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>中国基金报报道，MiniMax 将借助与华大九天、概伦电子、鸿芯微纳和芯和半导体的合作探索芯片工程场景。其模拟设计评测包含五十道原创题目，覆盖电源管理、运算放大器、信号链、数据转换及高速接口等电路类别，单题最高设置两千余项电学检查。评测把工程师验收电路设计所用的指标纳入任务，并用专业工具验证设计结果。四家合作方的侧重点包括设计智能体、模拟芯片、数字芯片和封装方案。公开材料着重呈现评测方法和合作方向，实际项目仍需观察模型输出能否适配工程软件、设计规则和已有流程。可复现的验收条件使不同方案能在相同测试下比较，后续还需结合真实项目检验评测成绩与开发效率之间的关系。不同设计类别的验收指标需要由各自的工程软件核对。</p><p><a class="source-link" href="https://www.stcn.com/article/detail/4391885.html" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">5</div>
+<div class="card-main"><h3>英飞凌与 Resonac 签订八英寸碳化硅外延材料长约</h3>
+<div class="card-meta"><span class="src">英飞凌</span><span class="t">德国及日本当地12月21日公告（北京时间12月21日，时刻不详）</span><span class="tag tg-tech">✅ 官宣</span></div>
+<div class="card-brief">多年期协议支持英飞凌从六英寸转向八英寸碳化硅工艺。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>英飞凌和日本材料商 Resonac 宣布签署新的多年期供应协议，扩大二百毫米碳化硅外延材料合作。英飞凌将其用于从一百五十毫米向二百毫米工艺迁移。更大直径能提供更多可利用的晶圆面积，在芯片尺寸相同且良率可比时，可增加每片晶圆产出的芯片数量。碳化硅功率器件面向高电压、高温及需要控制功率损耗的场景，应用包括电动汽车、储能、工业电机以及人工智能数据中心供电。两家公司的公告将其列为持续合作的一环，协议内容主要涉及外延材料供应。关注这项迁移的读者可以把材料供货、器件线良率和产品出货分开跟踪。供料协议给出了采购方向，单颗器件的实际制造成本仍由工艺成熟度、材料规格和产量共同决定。数据中心应用主要涉及电源转换与配电设备。</p><p><a class="source-link" href="https://www.infineon.com/press-release/2026/infpr202612-043" target="_blank" rel="noopener">查看来源1</a></p></div></div></div><div class="section" id="s-company"><div class="section-header" style="background:#eff6ff;border-left:4px solid #3b82f6"><span class="icon">🏢</span><h2>公司与资本</h2><span class="count">7 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">6</div>
+<div class="card-main"><h3>SK 海力士据报启动 128 层 NAND 退坡</h3>
+<div class="card-meta"><span class="src">TrendForce 转引 The Bell</span><span class="t">北京时间12月24日报道（停止新片投料时间不详）</span><span class="tag tg-company">🔹 传闻</span></div>
+<div class="card-brief">报道指生产线处理在制晶圆，公司称该代产品仍在生产。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>韩国媒体 The Bell 援引行业人士称，SK 海力士已停止为第六代一百二十八层 NAND 投入新晶圆，现有在制批次仍要走完工序。SK 海力士一名人士表示，这代产品仍在生产，旧代产品随工艺迭代逐渐减产是正常过程。该产品于二〇一九年开始量产，此前曾在 M11、M12 和 M15 工厂制造。公司在三季度电话会上提出，四季度拟把三百二十一层 NAND 占韩国境内 NAND 产能的比例提至五成以上，以扩大企业级固态硬盘供应。报道还提及 M15 的三百七十五层 NAND 产线建设及晶圆键合方案。新旧一代交接要同时观察在制品清理、现代化设备安排和高层数产品良率，停止新投片与最终出货结束可能落在不同时间。</p><p><a class="source-link" href="https://www.trendforce.com/news/2026/12/24/news-sk-hynix-reportedly-winds-down-128-layer-nand-production-after-seven-years-amid-enterprise-ssd-push/" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">7</div>
+<div class="card-main"><h3>SK 海力士拟向 AI 和半导体基金出资 100 亿美元</h3>
+<div class="card-meta"><span class="src">Seoul Tape 转引韩国 DART</span><span class="t">韩国12月24日07:53披露（北京时间12月24日06:53，董事会12月23日决议）</span><span class="tag tg-company">✅ 公司公告</span></div>
+<div class="card-brief">拟通过外部基金投资，按计划在 2027 年分季缴款。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>SK 海力士向韩国电子公示系统提交文件，披露拟向一只人工智能及半导体基金投入约十三点四万亿韩元，折合一百亿美元。董事会于十二月二十三日作出决议，计划投资期为二〇二七年一月至十二月。根据公告摘要，公司将通过外部基金间接投资，待基金设立后以现金按季度分批支付。韩元金额以董事会决议前一日的汇率为换算基础。公司把分享人工智能产业长期增长并提升投资回报列为目的。阅读这项披露时，可把外部基金认缴承诺和存储工厂的设备资本开支分开核算。董事会通过的是分期投入安排，后续可从基金设立进度、实际缴款以及投资组合披露判断资金投向与执行情况。公司同时表示，此项出资安排维持原有股东回报政策和存储业务投资计划，后续财报可以对照实际执行金额。</p><p><a class="source-link" href="https://seoultape.com/filing/20261224800001/" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">8</div>
+<div class="card-main"><h3>珂玛科技拟收购沈阳晶润，扩展设备用石英零部件</h3>
+<div class="card-meta"><span class="src">财联社转引公司公告</span><span class="t">北京时间12月24日披露</span><span class="tag tg-company">✅ 公司公告</span></div>
+<div class="card-brief">拟取得 66.69% 股权，标的服务十二英寸晶圆设备。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>珂玛科技披露收购预案，拟以发行股份、发行可转换公司债券和支付现金相结合的方式，购买沈阳晶润半导体材料有限公司百分之六十六点六九的股权，并募集配套资金。沈阳晶润研发、生产和销售高纯及超高纯石英零部件，主要面向十二英寸半导体设备，应用包括立式炉和外延设备，服务对象涵盖设备厂、硅片厂及晶圆制造企业。交易完成后，沈阳晶润将成为珂玛科技的控股子公司。珂玛科技在既有年报中还披露过陶瓷加热器和静电卡盘等产品进度，这份预案把扩展方向指向另一个设备耗材品类。标的收入表现、不同客户的产品认证和交易交割是后续可分别观察的事项，持股和融资安排以进一步正式披露为准。标的高纯石英件与珂玛科技既有先进陶瓷业务服务的设备类别有一定交集，具体客户与整机型号仍以披露为准。</p><p><a class="source-link" href="https://www.cls.cn/detail/2572044" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://api3.cls.cn/share/article/2572044?app=&amp;os=web&amp;sv=831" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">9</div>
+<div class="card-main"><h3>兆易创新实控人完成约 10.11 亿元增持</h3>
+<div class="card-meta"><span class="src">财联社、证券时报</span><span class="t">北京时间12月24日公告（实际增持12月14日至24日）</span><span class="tag tg-company">✅ 公司公告</span></div>
+<div class="card-brief">朱一明本轮累计增持 456.48 万股。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>兆易创新公告称，控股股东、实际控制人朱一明的本轮增持计划已实施完毕。从十二月十四日至二十四日，朱一明累计增持四百五十六点四八万股，金额约十点一一亿元。证券时报梳理公司存储业务时列出 NOR Flash、SLC NAND Flash 与利基型 DRAM 三条产品线，面向工业、消费电子、网络通信及汽车电子等市场。公司三季度公布的单季营收为八十七点三二亿元，同比增长百分之二百二十五点六五。此次公告的直接信息是实控人持股变化及增持计划完成。判断公司存储业务的后续表现，可以继续对照存储产品的价格、销售数量和财报披露的产品结构。大厂将部分产能集中到高带宽存储和新一代 NAND，利基型产品供给的实际变化仍须结合细分市场观察。</p><p><a class="source-link" href="https://www.cls.cn/detail/2572319" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://www.stcn.com/article/detail/4394850.html" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">10</div>
+<div class="card-main"><h3>英集芯拟控股亿芯源，进入高速光通信芯片</h3>
+<div class="card-meta"><span class="src">科创板日报</span><span class="t">北京时间12月23日披露</span><span class="tag tg-company">✅ 公司公告</span></div>
+<div class="card-brief">拟斥资约 6.48 亿元，标的覆盖跨阻放大器和光收发芯片。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>英集芯披露拟斥资约六点四八亿元控股亿芯源，将业务从电源管理等既有产品延展至高速光通信芯片。根据科创板日报梳理，交易包含协议受让及公开进场交易等步骤，同日董事会同意公司申请不超过四点五四亿元的并购贷款，用于支付部分交易价款。亿芯源的产品包括光通信跨阻放大器、收发合一芯片及雪崩光电二极管相关芯片，应用涵盖光纤接入、移动网络承载、数据中心光模块及激光雷达。报道区分了产品进展，部分接入网速率的收发芯片已通过客户测试并批量出货，用于数据中心的单波一百吉比特跨阻放大器仍处在送测阶段。后续可以观察并购交割、既有客户销售延续性及送测器件转入实际出货的进度。各速率产品的验证进度有别，现有量产产品与送测型号也对应不同的终端应用。</p><p><a class="source-link" href="https://www.cls.cn/detail/2570862" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">11</div>
+<div class="card-main"><h3>天正国际称系统级测试设备已放量</h3>
+<div class="card-meta"><span class="src">MoneyDJ、台视财经</span><span class="t">北京时间12月24日报道（原始出货起始时刻不详）</span><span class="tag tg-company">✅ 公司披露</span></div>
+<div class="card-brief">公司称 2027 年上半年生产与出货已完成排程。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>天正国际表示，近年与客户合作开发的半导体系统级测试设备已正式出货并达到经济规模。公司原以被动元件自动化设备为主，前三季度，包括半导体设备在内的其他业务合计占营收百分之五十六点八八。公司前十一月营收为八点六三亿新台币，同比增长百分之一百六十四点零九。公司称，二〇二七年上半年的生产和订单出货时程已排定，管理层预期全年营收增长约百分之二十至三十。该增长区间来自公司展望，现有订单排程可用于检视近端交付，全年结果还要看后续新增订单与设备验收。这里的业务结构数字为包含半导体设备的合计口径，单独计算系统级测试设备贡献还需更细的营收披露。公司另有与英国合作开发的自动染印设备在按客户需求修改，预计二〇二七年一月底前复验，出货取决于验证结果。</p><p><a class="source-link" href="https://www.ttv.com.tw/finance/view/default.asp?from=587&amp;i=12202624101833BF9E4E57A24DEB84ADAC7BA2B1E792EAAD" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">12</div>
+<div class="card-main"><h3>美光财季营收创新高，继续推进美国制造布局</h3>
+<div class="card-meta"><span class="src">美光投资者关系</span><span class="t">美东12月17日盘后（北京时间12月18日05:01）</span><span class="tag tg-company">✅ 财报</span></div>
+<div class="card-brief">2027 财年首季营收 636.1 亿美元，财季截至 12 月 3 日。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>美光公布截至十二月三日的二〇二七财年第一季度成绩。营收为六百三十六点一亿美元，上季度为五百四十二点三亿美元，上年同期为一百三十六点四亿美元。按美国通用会计准则计算，净利润为四百七十二点一亿美元，摊薄每股收益四十一点一九美元。公司称营收和每股收益均超过前期指引上限，并在公告中表示预计下一财季再创纪录。同期经营现金流为四百八十二点五亿美元，净资本开支为一百一十七点三亿美元。公司同时提及爱达荷、弗吉尼亚及纽约的制造投资，以及纽约州马西的先进封装设施。财务数据反映已经结算的公司整体业绩，新增制造及封装产能仍有各自建设与投产时程。对比不同厂商数据时，应把财季截止日期和自然季度区别开来。资本开支与经营现金流来自同一次财报披露，可放在同一财季内比较。由此可以核对制造投入与当期现金流规模。</p><p><a class="source-link" href="https://micron.gcs-web.com/node/51311/pdf" target="_blank" rel="noopener">查看来源1</a></p></div></div></div><div class="section" id="s-opinion"><div class="section-header" style="background:#f5f3ff;border-left:4px solid #8b5cf6"><span class="icon">💬</span><h2>观点与预测</h2><span class="count">5 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">13</div>
+<div class="card-main"><h3>TrendForce 下调 2027 年存储位元需求预测</h3>
+<div class="card-meta"><span class="src">TrendForce、SemiMedia</span><span class="t">北京时间12月24日转述（原始预测稿标注12月18日，另有12月23日价格预测）</span><span class="tag tg-opinion">机构预测</span></div>
+<div class="card-brief">机构预计 DRAM 缺口收窄，NAND 可能小幅供过于求。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>TrendForce 下调二〇二七年 DRAM 和 NAND 位元需求预测。机构把部分云服务商及新兴 AI 云运营商的现金流压力、服务器采购速度放缓，以及高价对手机和笔记本需求的抑制纳入判断。供给端仍有存储厂商扩充产能，研究据此预计，DRAM 整体供应缺口可能收窄，NAND 全年或出现轻度供过于求。SemiMedia 转述机构随后给出的价格分析称，二〇二七年首季多数 NAND 类别的合约价格可能下降，消费级 DRAM 的价格缓解则可能要到下半年后段。两条产品线的价格预测对应不同的采购周期和终端库存条件。模型用的是位元供需口径，厂商营收还受产品组合、出货量与具体协议影响。跟踪时可对照服务器采购指引、原厂产能和主要品类合约价的变化。季初议价结果将提供分品类验证。</p><p><a class="source-link" href="https://www.trendforce.com/research/download/RP261218KL" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://www.semimedia.cc/trendforce-sees-nand-oversupply-in-2027-as-cloud-customers-cut-orders/" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">14</div>
+<div class="card-main"><h3>Counterpoint 估算第三季 Foundry 2.0 营收同比增 31.5%</h3>
+<div class="card-meta"><span class="src">Counterpoint Research</span><span class="t">北京时间12月23日发布（原始统计期为2026年第三季度）</span><span class="tag tg-opinion">机构研究</span></div>
+<div class="card-brief">1094 亿美元的统计包含纯代工、部分 IDM 和专业封测。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>Counterpoint Research 发布第三季度晶圆代工跟踪，估算全球 Foundry 2.0 营收达一千零九十四亿美元，同比增长百分之三十一点五。研究口径涵盖纯晶圆代工、非存储整合元件制造和外包封装测试，能同时反映先进逻辑制造及后道封测需求。机构把 AI 基础设施建设列为共同增长动力，并举例提到硅光与硅锗业务对部分数据中心网络需求的承接，以及面向 HBM 和定制加速器的测试投入。研究还讨论英特尔嵌入式桥接封装的后续量产安排和设计商评估情况。由于供应链环节同时纳入统计，比较不同市场报告时要先核对覆盖范围。单独衡量晶圆投片、节点稼动率或先进封装营收时，仍需使用对应环节的数据与指标。</p><p><a class="source-link" href="https://counterpointresearch.com/en/insights/foundry-20-revenue-reaches-109-billion-in-as-ai-lifts-the-whole-chain-and-tsmc" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">15</div>
+<div class="card-main"><h3>DIGITIMES Research 预计谷歌 TPU 推高其 HBM 需求份额</h3>
+<div class="card-meta"><span class="src">XenoSpectrum、Tom’s Hardware 引述 DIGITIMES Research</span><span class="t">北京时间12月21日原始研究，外媒12月22日报道（时刻不详）</span><span class="tag tg-opinion">机构预测</span></div>
+<div class="card-brief">预测以 HBM 位元量计，谷歌与英伟达的份额差距将缩小。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>DIGITIMES Research 预测，随着谷歌自研张量处理器扩产，其在云端 AI 芯片所需 HBM 位元中的份额将从二〇二六年的百分之十九点三升至二〇二七年的百分之三十三点三。同期英伟达的预测份额为百分之三十八点六，仍处于首位。报道把谷歌的变化归因于新一代 TPU 的生产规模和单颗芯片的存储配置，并提及企业客户也在部署自研或定制加速器。报告使用的是 HBM 用量估计，芯片颗数、系统售价和最终可取得的合格产量各有不同。对于存储供应商，需求结构变化可能意味着需要服务更多加速器设计和封装要求。预测能否兑现，有待核对两家公司的部署排期、各代芯片每颗配置以及存储厂的交付进度。模型里的份额竞争主要体现在存储采购。</p><p><a class="source-link" href="https://xenospectrum.com/en/nvidia-google-hbm-demand-2027/" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/google-tpus-will-close-in-on-nvidias-hbm-share-for-ai-accelerators-next-year-report-claims-the-two-companies-will-consume-71-9-percent-of-global-hbm-supply-in-2027" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">16</div>
+<div class="card-main"><h3>SemiAnalysis 统计显示中国前十一月晶圆厂设备进口达 315 亿美元</h3>
+<div class="card-meta"><span class="src">Tom’s Hardware 转引 SemiAnalysis</span><span class="t">12月24日媒体报道（原始数据整理12月22日发布，统计期为1月至11月）</span><span class="tag tg-opinion">机构统计</span></div>
+<div class="card-brief">进口额同比增 3.3%，设备类别与原产地结构均有变化。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>Tom’s Hardware 引述 SemiAnalysis 的 ChipBook 海关统计称，二〇二六年前十一月中国进口晶圆厂设备三百一十五亿美元，高于二〇二五年同期的三百零五亿美元，增幅百分之三点三。机构在设备类别中观察到，近年的进口组合偏向刻蚀和沉积设备，光刻设备进口相较此前集中采购阶段回归常态。来源地区也在变化，研究提醒，部分美系设备商从马来西亚和新加坡等生产地供货。设备的海关原产地与制造企业总部所在地属于两个统计口径，不宜直接把地区份额变化当成供应商收入变化。进口金额统计也仅覆盖发生跨境申报的设备。判断装机及国产设备渗透率时，还可结合国内设备出货、整机验收和晶圆厂资本开支披露。同一类设备的采购金额还会受到单价及产品组合变化影响。</p><p><a class="source-link" href="https://www.tomshardware.com/tech-industry/semiconductors/chinas-chipmaking-equipment-imports-hit-a-record-usd31-5-billion-us-suppliers-pivot-to-southeast-asia-as-tight-asml-supply-limits-lithography-buys" target="_blank" rel="noopener">查看来源1</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">17</div>
+<div class="card-main"><h3>TrendForce 梳理三星、SK 海力士与美光的中国业务敞口</h3>
+<div class="card-meta"><span class="src">TrendForce</span><span class="t">北京时间12月25日发布（原始事件含美光北京时间12月18日财报会，客户协商时间不详）</span><span class="tag tg-opinion">产业分析</span></div>
+<div class="card-brief">将客户收入、长期协议和当地生产布局分别考察。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>TrendForce 在十二月二十五日的专题文章中，按销售、客户协议和制造布局对比三星电子、SK 海力士和美光在中国市场的敞口。文章引述美光十二月财报电话会称，公司预计中国市场在二〇二七财年营收中的占比降至个位数，其二十九份战略客户协议未涉及中国企业。与此同时，美光在西安仍有封装测试业务。文章还引述媒体关于部分中国科技企业希望重新协商存储采购量和价格的消息，相关谈判进展及签约结果尚待进一步披露。此次对比关注不同风险如何传导：客户采购调整首先反映在订单及价格，设备许可和工艺升级约束则会作用于制造端。观察一家供应商的区域风险时，两类信息需要分别核对，避免用销售收入占比推断当地工厂的产能安排。具体工厂的经营敞口可随制程和产品结构继续变化。</p><p><a class="source-link" href="https://www.trendforce.com/news/2026/12/25/deep-dive-demand-and-policy-risks-mount-mapping-the-china-footprints-of-samsung-sk-hynix-and-micron/" target="_blank" rel="noopener">查看来源1</a></p></div></div></div><div class="section" id="s-policy"><div class="section-header" style="background:#fef2f2;border-left:4px solid #dc2626"><span class="icon">📜</span><h2>政策与管制</h2><span class="count">5 条</span></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">18</div>
+<div class="card-main"><h3>特朗普称将签署美国芯片出口管制法案</h3>
+<div class="card-meta"><span class="src">美联社、Axios、美国政府出版局</span><span class="t">美东12月24日白天（北京时间12月25日凌晨报道）</span><span class="tag tg-policy">公开表态</span></div>
+<div class="card-brief">此前仍在考虑否决，最新采访确认其签署意向。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>美国总统特朗普在当地十二月二十四日表示，将签署国会通过的《出口管制现代化法案》。此前他公开考虑否决，并提到该措施可能给美国芯片产业及对华经贸关系带来压力。本次采访带来的更新是签署意向，同时他表示仍会在法案赋予的范围内行使总统裁量。法案文本涉及先进计算芯片出口许可及国会监督、芯片转用防范措施，以及与盟友协调半导体制造设备管制。不同条款对产品、最终客户和设备服务的影响需结合适用范围解读。截至所引报道，最新确认的是公开表态。企业判断既有合约和后续订单时，应继续核对正式签署及生效信息、监管部门实施规则，以及具体许可证的要求和处理时程。法案涵盖多类产品和服务，许可证办理也可能涉及不同主管机构。</p><p><a class="source-link" href="https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia" target="_blank" rel="noopener">查看来源2</a>　<a class="source-link" href="https://www.govinfo.gov/content/pkg/BILLS-119s6088es/xhtml/BILLS-119s6088es.html" target="_blank" rel="noopener">查看来源3</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">19</div>
+<div class="card-main"><h3>欧盟与荷兰对美国芯片设备条款提出异议</h3>
+<div class="card-meta"><span class="src">美联社、Tom’s Hardware</span><span class="t">欧洲当地12月22日表态（北京时间12月22日，时刻不详）</span><span class="tag tg-policy">公开表态</span></div>
+<div class="card-brief">荷方强调本国政策自主权，ASML 对设备维保限制作出回应。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>美联社报道，欧盟对美国国会推动相关半导体制造设备条款表示遗憾。荷兰首相罗布·耶滕表示，将继续反对损害荷方在国家安全问题上主权的安排。荷兰是光刻机企业 ASML 所在地，报道因此特别关注美国法案如何要求盟友协调出口许可。ASML 也就限制既有设备服务表达担忧，认为可能扰动全球供应链并影响设备技术保护。设备出口与存量装机的售后维护对应不同订单及服务周期，两者分别关系新增生产线安装和在用设备的持续运行。此次表态披露了欧盟、荷兰和供应商的立场。判断对设备行业的具体影响，还需关注荷方后续主管部门的许可安排、美国实施条文及双方进一步协调的结果。如果协调结果涉及维护许可，晶圆厂还需确认原设备商能够继续提供哪些服务。</p><p><a class="source-link" href="https://apnews.com/article/ba1fe950c5155986810fb0067e1c94e3" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://www.tomshardware.com/tech-industry/semiconductors/asml-and-eu-condemn-new-us-bans-on-chipmaking-equipment-for-china-warn-servicing-curbs-could-worsen-chip-shortages-and-put-ip-at-risk" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">20</div>
+<div class="card-main"><h3>韩国政府召集半导体企业评估出口管制</h3>
+<div class="card-meta"><span class="src">韩国通商产业部门、DIGITIMES</span><span class="t">韩国12月22日14:30开会（北京时间12月22日13:30，12月24日媒体回顾）</span><span class="tag tg-policy">✅ 官方披露</span></div>
+<div class="card-brief">产业安全对话覆盖存储、材料、零部件和设备。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>韩国通商产业部门十二月二十二日在首尔举行第三次政企产业安全对话，半导体企业及相关协会参加。根据政府通报，会议介绍美国新一轮出口管制立法的动向，也讨论瓦森纳安排中关于先进存储、后道半导体设备与部件的议题。政府通过一对一沟通收集企业意见，了解有关条款对存储厂、材料供应商以及零部件和设备企业的可能影响。主管部门表示将继续细化分析并争取减轻不利影响。对韩国产业链而言，这场会议为区分不同企业面临的合规及供货问题提供了依据。观察后续变化时，既可关注政策层面的沟通，也可核对设备订单、新增产线与既有生产基地维护所对应的许可更新。韩国官方通报把听取企业实际困难和建议列为议程之一，也会持续跟踪多边安排下拟扩大管制的项目。</p><p><a class="source-link" href="https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/427543ad4e94befb2b6e4b6f24d2adb9" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://gb-www.digitimes.com.tw/tech/listen/?seed=eyJuZXdzX2tleSI6Ijc2MDc4MyIsImNhdCI6MTAsInJlZiI6InRlY2hfYXJ0aWNsZSJ9" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">21</div>
+<div class="card-main"><h3>中国贸促会就美国芯片出口管制法案发表谈话</h3>
+<div class="card-meta"><span class="src">新华社、中国贸促会谈话转载</span><span class="t">北京时间12月24日发布</span><span class="tag tg-policy">✅ 公开谈话</span></div>
+<div class="card-brief">呼吁中美工商界继续沟通，并指出研发与采购成本风险。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>新华社报道，中国贸促会新闻发言人十二月二十四日回应美国国会审议通过《二〇二六年出口管制现代化法案》。贸促会认为，法案拟对特定芯片设置严格许可限制，并通过扩大域外管辖要求其他国家同步采取设备管制措施，可能损害各国企业的自主经营权及正当发展权益。谈话从工商界角度指出，产业链被人为切割可能提高生产与研发成本，阻碍跨境协作，并使美国及第三国企业面临市场和订单损失。贸促会呼吁中美工商界加强沟通，维护开放合作与产业链的稳定。这是十二月二十四日可核对的机构声明，与美国总统次日北京时间见报的签署意向分别来自不同主体。后续可根据正式文件和企业披露观察相关成本风险是否进入供应和研发计划。相关观察可按芯片销售与设备采购两个环节展开。</p><p><a class="source-link" href="https://www.xinhuanet.com/politics/20261224/fa9d29742dd5486aa16c9f0ff73542a8/c.html" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://cn.chinadiplomacy.org.cn/2026-12/24/content_118826922.shtml" target="_blank" rel="noopener">查看来源2</a></p></div></div>
+<div class="card">
+<div class="card-top" onclick="this.parentElement.classList.toggle('open')">
+<div class="card-num">22</div>
+<div class="card-main"><h3>印度继续对部分进口电脑硬件实行在线授权</h3>
+<div class="card-meta"><span class="src">The Economic Times、ETSupplychain</span><span class="t">印度当地12月23日开放申请（北京时间12月23日，时刻不详）</span><span class="tag tg-policy">政策通告</span></div>
+<div class="card-brief">面向受限类别的笔记本、服务器等设备，授权覆盖 2027 年。</div></div>
+<div class="card-arrow">▾</div></div>
+<div class="card-detail"><h4>事实与分析</h4><p>印度对外贸易总局延续部分电脑硬件的在线进口管理机制，并于当地十二月二十三日开放下一年度申请。Economic Times 旗下媒体转述通告称，企业可从二〇二六年十二月二十三日至二〇二七年十二月十五日通过在线进口管理系统提出申请，获批授权有效期为二〇二七年一月一日至十二月三十一日。适用类别涵盖部分笔记本电脑、平板、一体机及服务器，主管部门可在需要时进行期中审查。对处理器和服务器供应链而言，通告涉及受管制整机进入印度市场的行政安排，进口商可据此确定下一年度授权与交货的时间衔接。芯片采购规模还将取决于终端实际订单、设备装配地点和厂商的产品组合。同一进口商可以通过在线系统提交多次申请，项目排期可结合授权有效期安排。</p><p><a class="source-link" href="https://economictimes.indiatimes.com/news/economy/foreign-trade/computer-hardware-import-authorisation-system-extended-by-another-year/articleshow/136993944.cms" target="_blank" rel="noopener">查看来源1</a>　<a class="source-link" href="https://supplychain.economictimes.indiatimes.com/news/policy-and-trade/india-opens-2027-import-approval-window-for-restricted-it-hardware/136983382" target="_blank" rel="noopener">查看来源2</a></p></div></div></div><div class="footer">本报告按北京时间标注；跨时区事件注明当地日期。预测与分析均标明来源及性质。部分报道为预测或转述，详情以各卡片原文为准。</div></div></body></html>
